@@ -43,4 +43,7 @@ logs/
 
 # User preferences (contains sensitive data like passwords)
 data/preferences.json
+/data/ignored_projects.json
+/data/ignored_projects.json.lock
+/data/ignored-*
 

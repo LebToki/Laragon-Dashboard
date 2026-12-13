@@ -10,6 +10,8 @@ if (file_exists(__DIR__ . '/autoload.php')) {
     require_once __DIR__ . '/autoload.php';
 }
 
+require_once __DIR__ . '/project-visibility.php';
+
 // Start output buffering to prevent stray output
 ob_start();
 
@@ -599,58 +601,6 @@ if (!function_exists('findFile')) {
     
     return null;
 }
-}
-
-/**
- * Get list of ignored projects
- */
-if (!function_exists('getIgnoredProjects')) {
-    function getIgnoredProjects() {
-        $ignoredFile = dirname(__DIR__) . '/data/ignored_projects.json';
-        
-        if (file_exists($ignoredFile)) {
-            $content = @file_get_contents($ignoredFile);
-            if ($content) {
-                $ignored = json_decode($content, true);
-                if (is_array($ignored)) {
-                    return $ignored;
-                }
-            }
-        }
-        
-        return [];
-    }
-}
-
-/**
- * Ignore a project
- */
-if (!function_exists('ignoreProject')) {
-    function ignoreProject($projectName) {
-        $ignored = getIgnoredProjects();
-        
-        if (!in_array($projectName, $ignored)) {
-            $ignored[] = $projectName;
-            
-            $ignoredFile = dirname(__DIR__) . '/data/ignored_projects.json';
-            @file_put_contents($ignoredFile, json_encode($ignored, JSON_PRETTY_PRINT));
-        }
-    }
-}
-
-/**
- * Unignore a project
- */
-if (!function_exists('unignoreProject')) {
-    function unignoreProject($projectName) {
-        $ignored = getIgnoredProjects();
-        $ignored = array_filter($ignored, function($name) use ($projectName) {
-            return $name !== $projectName;
-        });
-        
-        $ignoredFile = dirname(__DIR__) . '/data/ignored_projects.json';
-        @file_put_contents($ignoredFile, json_encode(array_values($ignored), JSON_PRETTY_PRINT));
-    }
 }
 
 /**

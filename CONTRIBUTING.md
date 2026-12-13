@@ -25,6 +25,12 @@ We love your input! We want to make contributing to Laragon Dashboard as easy an
 - **No inline JavaScript** in PHP files (all JS in separate files).
 - Use **template partials** for layout consistency.
 
+## Bringing changes over from Nucleus
+
+[Nucleus](https://github.com/LebToki/Nucleus) is the starting point for shared dashboard fixes. Port individual changes and record the Nucleus commit in the Laragon Dashboard commit message. For a platform-neutral file such as `includes/project-visibility.php`, check that the file matches across repositories after the port.
+
+Keep Laragon's Windows service control, installer and PowerShell tooling in this repository. Run PHP lint and exercise the affected dashboard action before pushing. Windows-specific changes also need a Laragon smoke test on Windows. Open the public pull request with any checks still pending listed in the description.
+
 ## Report Bugs Using GitHub Issues
 
 We use GitHub issues to track public bugs. Report a bug by [opening a new issue](https://github.com/LebToki/Laragon-Dashboard/issues); it's that easy!
