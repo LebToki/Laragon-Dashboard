@@ -37,7 +37,7 @@ Version 4.1.0 aims to be a comprehensive MAMP competitor on Windows, replicating
 ## 📋 Project Information
 
 - **Project Name**: Laragon Dashboard
-- **Version**: 4.0.4
+- **Version**: 4.1.0
 - **Author**: Tarek Tarabichi
 - **Company**: 2TInteractive (2tinteractive.com)
 - **Project Start**: Early 2024
