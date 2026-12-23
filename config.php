@@ -56,6 +56,13 @@ if (!defined('SECURITY_HEADERS_ENABLED')) {
     define('SECURITY_HEADERS_ENABLED', true);
 }
 
+// Security Header Injection
+if (SECURITY_HEADERS_ENABLED) {
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; connect-src 'self';");
+    header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload");
+    header("X-Frame-Options: SAMEORIGIN");
+}
+
 // Rate limiting settings
 if (!defined('RATE_LIMIT_REQUESTS_PER_MINUTE')) {
     define('RATE_LIMIT_REQUESTS_PER_MINUTE', 60);
